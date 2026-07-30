@@ -230,6 +230,7 @@ export default async function ProductPathPage({
             title={product.name}
             subtitle={product.summary}
             visualImage={product.heroImage}
+            visualVariant={product.image}
             visualAlt={product.name}
           />
           <Breadcrumb locale={loc} crumbs={crumbs} />

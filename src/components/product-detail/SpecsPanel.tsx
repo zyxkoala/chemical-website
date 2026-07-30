@@ -1,4 +1,5 @@
 ﻿import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import type { LocalizedProduct } from '@/types/product';
 
 export function SpecsPanel({ product }: { product: LocalizedProduct }) {
@@ -22,7 +23,7 @@ export function SpecsPanel({ product }: { product: LocalizedProduct }) {
                     key={i}
                     className="border border-border-light bg-gray-light/20 px-4 py-3 text-body font-semibold text-gray-body"
                   >
-                    {column}
+                    <FormattedUnitText value={column} />
                   </th>
                 ))}
               </tr>
@@ -40,7 +41,7 @@ export function SpecsPanel({ product }: { product: LocalizedProduct }) {
                         colSpan={cell.colSpan}
                         className="border border-border-light px-4 py-3 align-middle text-body text-navy-deep"
                       >
-                        {cell.value}
+                        <FormattedUnitText value={cell.value} />
                       </td>
                     );
                   })}
@@ -69,12 +70,14 @@ export function SpecsPanel({ product }: { product: LocalizedProduct }) {
               {product.specs.map((spec, i) => (
                 <tr key={i} className="border-b border-border-light last:border-b-0">
                   <th scope="row" className="py-4 pr-4 align-top text-body font-normal text-gray-body">
-                    {spec.label}
+                    <FormattedUnitText value={spec.label} />
                   </th>
                   <td className="py-4 pr-4 align-top text-body text-navy-deep">
-                    {formatSpecValue(spec.value)}
+                    <FormattedUnitText value={formatSpecValue(spec.value)} />
                   </td>
-                  <td className="py-4 align-top text-body text-navy-deep">{spec.methodStandard ?? ''}</td>
+                  <td className="py-4 align-top text-body text-navy-deep">
+                    <FormattedUnitText value={spec.methodStandard ?? ''} />
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -84,8 +87,12 @@ export function SpecsPanel({ product }: { product: LocalizedProduct }) {
         <dl className="divide-y divide-border-light">
           {product.specs.map((spec, i) => (
             <div key={i} className="grid grid-cols-2 gap-4 py-3">
-              <dt className="text-body text-gray-body">{spec.label}</dt>
-              <dd className="text-body text-navy-deep">{formatSpecValue(spec.value)}</dd>
+              <dt className="text-body text-gray-body">
+                <FormattedUnitText value={spec.label} />
+              </dt>
+              <dd className="text-body text-navy-deep">
+                <FormattedUnitText value={formatSpecValue(spec.value)} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -122,4 +129,42 @@ function formatSpecValue(value: string) {
   }
 
   return value;
+}
+
+function FormattedUnitText({ value }: { value: string }) {
+  const parts: ReactNode[] = [];
+  const unitPattern = /(cm|m)([23])|((?:cm|m)[²³])/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = unitPattern.exec(value)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(value.slice(lastIndex, match.index));
+    }
+
+    if (match[1] && match[2]) {
+      parts.push(
+        <span key={match.index}>
+          {match[1]}
+          <sup>{match[2]}</sup>
+        </span>,
+      );
+    } else {
+      const unit = match[3] ?? '';
+      parts.push(
+        <span key={match.index}>
+          {unit.slice(0, -1)}
+          <sup>{unit.endsWith('²') ? '2' : '3'}</sup>
+        </span>,
+      );
+    }
+
+    lastIndex = unitPattern.lastIndex;
+  }
+
+  if (lastIndex < value.length) {
+    parts.push(value.slice(lastIndex));
+  }
+
+  return <>{parts}</>;
 }

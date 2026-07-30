@@ -48,7 +48,7 @@ describe('getProductsByCategory', () => {
   });
   it('exposes both published butene grades in lldpe-c4', () => {
     const slugs = getProductsByCategory('lldpe-c4', 'en').map(p => p.slug);
-    expect(slugs).toEqual(expect.arrayContaining(['egf-34', 'egf-35b']));
+    expect(slugs).toEqual(expect.arrayContaining(['egf-34', 'egf-35b', 'pe-l-f182p']));
   });
 });
 
@@ -59,7 +59,7 @@ describe('getProductStaticParams', () => {
   });
   it('includes the three published LLDPE grades', () => {
     const slugs = getProductStaticParams().map(p => p.slug);
-    expect(slugs).toEqual(expect.arrayContaining(['f231s', 'egf-34', 'egf-35b']));
+    expect(slugs).toEqual(expect.arrayContaining(['f231s', 'egf-34', 'egf-35b', 'pe-l-f182p']));
   });
 });
 
@@ -81,6 +81,10 @@ describe('getProductPathStaticParams', () => {
       locale: 'zh',
       path: ['raw-materials', 'pe', 'lldpe', 'lldpe-c4', 'egf-34'],
     });
+    expect(params).toContainEqual({
+      locale: 'en',
+      path: ['raw-materials', 'pe', 'lldpe', 'lldpe-c4', 'pe-l-f182p'],
+    });
   });
 });
 
@@ -88,6 +92,10 @@ describe('searchProducts', () => {
   it('finds the F231S grade by slug', () => {
     const hits = searchProducts('F231S', 'en');
     expect(hits.some(p => p.slug === 'f231s')).toBe(true);
+  });
+  it('finds PE-L F182P by grade name', () => {
+    const hits = searchProducts('F182P', 'en');
+    expect(hits.some(p => p.slug === 'pe-l-f182p')).toBe(true);
   });
   it('strictly matches LLDPE as a category token', () => {
     const hits = searchProducts('lldpe', 'en');

@@ -10,15 +10,22 @@ type Props = {
 export function PlaceholderVisual({ variant, className = '', tone }: Props) {
   const inferredTone = tone ?? getTone(variant);
 
-  if (variant === 'product-lldpe-bag') {
+  const productImages: Partial<Record<PlaceholderVariant, string>> = {
+    'product-lldpe-bag': '/images/products/lldpe-bag.jpg',
+    'product-ldpe-bag': '/images/products/ldpe-product.png',
+    'product-hdpe-bag': '/images/products/hdpe-product.png',
+  };
+  const productImage = productImages[variant];
+
+  if (productImage) {
     return (
-      <div className={`${className} relative overflow-hidden rounded-card aspect-[4/3]`}>
+      <div className={`${className} relative overflow-hidden rounded-card aspect-[4/3] bg-gray-light`}>
         <Image
-          src="/images/products/lldpe-bag.jpg"
+          src={productImage}
           alt=""
           fill
           sizes="(max-width: 768px) 100vw, 600px"
-          className="object-contain"
+          className="object-cover"
         />
       </div>
     );

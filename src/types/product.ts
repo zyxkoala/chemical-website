@@ -39,6 +39,8 @@ export type PlaceholderVariant =
   | 'category-kitchen'
   | 'product-default'
   | 'product-lldpe-bag'
+  | 'product-ldpe-bag'
+  | 'product-hdpe-bag'
   | 'application-mining'
   | 'application-agriculture'
   | 'application-manufacturing'
