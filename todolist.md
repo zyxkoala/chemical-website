@@ -1,5 +1,16 @@
 # New Product Import Todo
 
+## Production Domain / Google Search Todo
+
+- Use `https://www.aowatt.com.au` as the canonical production domain.
+- Ensure production hosting has `NEXT_PUBLIC_SITE_URL=https://www.aowatt.com.au`.
+- Confirm `https://www.aowatt.com.au/robots.txt` allows crawling and points to `https://www.aowatt.com.au/sitemap.xml`.
+- Confirm `https://www.aowatt.com.au/sitemap.xml` lists only production `www.aowatt.com.au` URLs.
+- Add the domain property in Google Search Console and verify it through DNS.
+- Submit `https://www.aowatt.com.au/sitemap.xml` in Google Search Console.
+- Request indexing for key pages: `/en/`, `/zh/`, `/en/products/`, `/zh/products/`, and major product detail pages.
+- Keep `https://aowatt.com.au` redirecting permanently to `https://www.aowatt.com.au` to avoid duplicate canonical signals.
+
 ## Current Status
 
 - `new-products/` contains product source images and same-name product Markdown-style text files.

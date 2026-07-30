@@ -3,12 +3,12 @@ import { absoluteUrl, buildMetadata, localizedUrl } from '../seo';
 
 describe('buildMetadata', () => {
   it('builds canonical and hreflang alternates for en', () => {
-    process.env.NEXT_PUBLIC_SITE_URL = 'https://aowatt.com.au';
+    process.env.NEXT_PUBLIC_SITE_URL = 'https://www.aowatt.com.au';
     const m = buildMetadata({ title: 'X', description: 'Y', path: '/products', locale: 'en' });
-    expect(m.alternates?.canonical).toBe('https://aowatt.com.au/en/products/');
-    expect((m.alternates?.languages as Record<string, string>)?.en).toBe('https://aowatt.com.au/en/products/');
-    expect((m.alternates?.languages as Record<string, string>)?.zh).toBe('https://aowatt.com.au/zh/products/');
-    expect((m.alternates?.languages as Record<string, string>)?.['x-default']).toBe('https://aowatt.com.au/en/products/');
+    expect(m.alternates?.canonical).toBe('https://www.aowatt.com.au/en/products/');
+    expect((m.alternates?.languages as Record<string, string>)?.en).toBe('https://www.aowatt.com.au/en/products/');
+    expect((m.alternates?.languages as Record<string, string>)?.zh).toBe('https://www.aowatt.com.au/zh/products/');
+    expect((m.alternates?.languages as Record<string, string>)?.['x-default']).toBe('https://www.aowatt.com.au/en/products/');
   });
 
   it('uses zh_CN OG locale for zh', () => {
