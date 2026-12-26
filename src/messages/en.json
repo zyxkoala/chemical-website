@@ -126,6 +126,13 @@
         "merchandiseBags": "Retail packaging",
         "foodBags": "Food packaging",
         "mulchFilm": "Agriculture",
+        "highClarityPackaging": "High-clarity packaging",
+        "highSpeedPrinting": "High-speed printing",
+        "solventFreeLamination": "Solvent-free lamination",
+        "lowTemperatureFilm": "Low-temperature film",
+        "boilingFilm": "Boiling-resistant film",
+        "turfYarn": "Turf yarn",
+        "masterbatchBase": "Masterbatch base",
         "fallback": "Application"
       },
       "copies": {
@@ -136,6 +143,13 @@
         "merchandiseBags": "{product} fits bag film production for retail and merchandise packaging applications.",
         "foodBags": "{product} supports food bag film applications that need dependable processing and package integrity.",
         "mulchFilm": "{product} can serve mulch film applications that require practical toughness for field handling.",
+        "highClarityPackaging": "{product} combines clarity, toughness and consistent processing for high-clarity packaging film and bag applications.",
+        "highSpeedPrinting": "{product} offers good flow and balanced stiffness-toughness for stable high-speed colour-printed film processing.",
+        "solventFreeLamination": "{product} is suitable for solvent-free lamination film and bags, supporting reliable lamination processing and a smooth film surface.",
+        "lowTemperatureFilm": "{product} delivers good toughness and puncture resistance for low-temperature film and bag applications.",
+        "boilingFilm": "{product} can be used in puncture-resistant boiling film and bag applications where film integrity under heat is important.",
+        "turfYarn": "{product} addresses downstream melt-index requirements of 3–4 and can be used for turf yarn production.",
+        "masterbatchBase": "{product} can serve as a functional masterbatch base resin for compounding and formulation systems.",
         "fallback": "{product} can be evaluated for {application} based on target film structure and processing conditions."
       }
     }

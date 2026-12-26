@@ -10,6 +10,13 @@ type ApplicationKind =
   | 'merchandiseBags'
   | 'foodBags'
   | 'mulchFilm'
+  | 'highClarityPackaging'
+  | 'highSpeedPrinting'
+  | 'solventFreeLamination'
+  | 'lowTemperatureFilm'
+  | 'boilingFilm'
+  | 'turfYarn'
+  | 'masterbatchBase'
   | 'fallback';
 
 const APPLICATION_IMAGES: Record<ApplicationKind, string> = {
@@ -20,6 +27,13 @@ const APPLICATION_IMAGES: Record<ApplicationKind, string> = {
   merchandiseBags: '/images/products/applications/merchandise-bags.jpg',
   foodBags: '/images/products/applications/food-bags.jpg',
   mulchFilm: '/images/products/applications/mulch-film.jpg',
+  highClarityPackaging: '/images/products/applications/pe-l-f2304-high-clarity.jpg',
+  highSpeedPrinting: '/images/products/applications/pe-l-f2304-high-speed-printing.jpg',
+  solventFreeLamination: '/images/products/applications/pe-l-f2304-solvent-free-lamination.jpg',
+  lowTemperatureFilm: '/images/products/applications/pe-l-f2304-low-temperature.jpg',
+  boilingFilm: '/images/products/applications/pe-l-f2304-boiling.jpg',
+  turfYarn: '/images/products/applications/pe-l-f2304-turf-yarn.jpg',
+  masterbatchBase: '/images/products/applications/pe-l-f2304-masterbatch.jpg',
   fallback: '/images/products/applications/pe-film.jpg',
 };
 
@@ -81,6 +95,27 @@ export function ProductApplicationsSection({ product }: { product: LocalizedProd
 function getApplicationKind(application: string): ApplicationKind {
   const normalized = application.toLowerCase();
 
+  if (normalized.includes('high-clarity') || normalized.includes('高透明')) {
+    return 'highClarityPackaging';
+  }
+  if (normalized.includes('printing') || normalized.includes('彩印')) {
+    return 'highSpeedPrinting';
+  }
+  if (normalized.includes('solvent-free') || normalized.includes('无溶剂')) {
+    return 'solventFreeLamination';
+  }
+  if (normalized.includes('low-temperature') || normalized.includes('耐低温')) {
+    return 'lowTemperatureFilm';
+  }
+  if (normalized.includes('boiling') || normalized.includes('水煮')) {
+    return 'boilingFilm';
+  }
+  if (normalized.includes('turf yarn') || normalized.includes('草坪丝')) {
+    return 'turfYarn';
+  }
+  if (normalized.includes('masterbatch') || normalized.includes('母粒')) {
+    return 'masterbatchBase';
+  }
   if (normalized.includes('stretch') || normalized.includes('pallet') || normalized.includes('缠绕')) {
     return 'stretchWrap';
   }

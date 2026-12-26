@@ -106,6 +106,13 @@
         "merchandiseBags": "零售包装",
         "foodBags": "食品包装",
         "mulchFilm": "农业",
+        "highClarityPackaging": "高透明包装",
+        "highSpeedPrinting": "高速彩印",
+        "solventFreeLamination": "无溶剂复合",
+        "lowTemperatureFilm": "耐低温膜",
+        "boilingFilm": "耐水煮膜",
+        "turfYarn": "草坪丝",
+        "masterbatchBase": "母粒基料",
         "fallback": "应用方向"
       },
       "copies": {
@@ -116,6 +123,13 @@
         "merchandiseBags": "{product} 适用于商品袋膜生产，服务零售与日用包装场景。",
         "foodBags": "{product} 可支持食品袋膜应用，满足稳定加工与包装完整性的需求。",
         "mulchFilm": "{product} 可服务地膜应用，满足田间铺设与搬运所需的实用韧性。",
+        "highClarityPackaging": "{product} 兼顾透明度、韧性与稳定加工，适合高透明包装膜/袋等对观感和洁净度有要求的场景。",
+        "highSpeedPrinting": "{product} 流动性好、刚韧平衡，可支持高速彩印膜/袋的稳定加工。",
+        "solventFreeLamination": "{product} 适用于无溶剂复合膜/袋，兼顾复合加工与膜材表面平整度。",
+        "lowTemperatureFilm": "{product} 具有良好韧性与耐穿刺表现，可用于耐低温膜/袋应用。",
+        "boilingFilm": "{product} 可用于耐穿刺水煮膜/袋，满足水煮包装对膜材完整性的需求。",
+        "turfYarn": "{product} 面向熔指 3–4 的加工需求，可用于草坪丝生产。",
+        "masterbatchBase": "{product} 可作为功能性母粒基料，适配母粒加工与配方体系。",
         "fallback": "{product} 可结合目标膜结构与加工条件，评估用于 {application} 的适配性。"
       }
     }

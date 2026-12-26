@@ -28,6 +28,7 @@ type ProductSpecTableCellOptions = Omit<ProductSpecTableCell, 'value'>;
 const excelEnglishText: Record<string, string> = {
   '性能': 'Property',
   '质量指标': 'Specification',
+  '典型值': 'Typical value',
   '检测结果': 'Test result',
   '单位': 'Unit',
   '测试方法': 'Test method',
@@ -50,6 +51,7 @@ const excelEnglishText: Record<string, string> = {
   '大粒和小粒': 'Large and small pellets',
   '熔体质量流动速率': 'Melt mass-flow rate',
   '熔体流动速率（190℃/2.16kg）': 'Melt flow rate (190℃/2.16 kg)',
+  '熔体流动速率（190℃/2.16 kg）': 'Melt flow rate (190℃/2.16 kg)',
   '密度（23℃）': 'Density (23℃)',
   '拉伸断裂应力': 'Tensile stress at break',
   '拉伸断裂标称应变': 'Nominal tensile strain at break',
@@ -264,6 +266,13 @@ const productSpecTables: Record<string, ProductSpecTable> = {
     excelRow('拉伸断裂强度', '12', 'MPa', 'GB/T 1040.2'),
     excelRow('落镖冲击测试', '80', 'g', 'GB/T 9639.1'),
     excelRow('雾度', '12', '%', 'GB/T 2410'),
+  ]),
+  'pe-l-f2304': excelSpecTable('PE-L F2304', ['性能', '典型值', '单位', '测试方法'], [
+    excelRow('熔体流动速率（190℃/2.16 kg）', '3.5', 'g/10 min', 'GB/T 3682.1'),
+    excelRow('密度', '0.924', 'g/cm3', 'GB/T 1033.2'),
+    excelRow('拉伸屈服强度', '9', 'MPa', 'GB/T 1040.2'),
+    excelRow('拉伸断裂强度', '13', 'MPa', 'GB/T 1040.2'),
+    excelRow('拉伸断裂标称应变', '480', '%', 'GB/T 1040.2'),
   ]),
   'ppr-mt26': excelSpecTable('PPR-MT26', ['性能', '质量指标', '检测结果', '单位', '测试方法'], [
     excelRow('黑粒', '0', '0', '个/kg', excelCell('SH/T 1541.1-2019', { rowSpan: 3 })),
@@ -984,6 +993,73 @@ export const products: Product[] = [
     seoDescription: {
       en: 'PE-L F182P film-grade polyethylene technical parameters.',
       zh: 'PE-L F182P 薄膜级聚乙烯技术参数。',
+    },
+  },
+  {
+    slug: 'pe-l-f2304',
+    name: { en: 'PE-L F2304', zh: 'PE-L F2304' },
+    category: 'lldpe-c4',
+    summary: {
+      en: 'Butene-1 LLDPE specialty resin with good flow, clarity and toughness for high-clarity packaging film and bags, high-speed colour printing, solvent-free lamination, puncture-resistant low-temperature and boiling films, turf yarn and functional masterbatch bases.',
+      zh: '丁烯-1 共聚 LLDPE 专用树脂，流动性、透明性与韧性优良，适用于高透明包装膜/袋、高速彩印、无溶剂复合、耐穿刺低温/水煮膜、草坪丝及功能性母粒基料。',
+    },
+    overview: {
+      en: 'PE-L F2304 is a butene-1 LLDPE specialty resin with good flow, clarity and toughness, good processability and a balanced stiffness-toughness profile. It is suitable for high-clarity packaging film and bags, high-speed colour printing, solvent-free lamination film and bags, puncture-resistant low-temperature and boiling film applications, turf yarn and functional masterbatch bases. The grade is positioned for downstream requirements of a melt index of 3–4, and can partially replace metallocene 3518 to help reduce downstream costs.',
+      zh: '线型低密度聚乙烯 PE-L F2304 是以丁烯-1 为共聚单体的 LLDPE 专用树脂，具有优良的流动性、透明性和韧性，加工性能好、刚韧平衡。适用于高透明包装膜/袋、高速彩印、无溶剂复合膜/袋、耐穿刺耐低温膜/袋、耐穿刺水煮膜/袋、草坪丝及功能性母粒基料等。该牌号面向下游对熔指 3–4 的产品需求，可部分替代茂金属 3518，对下游具有降本作用。',
+    },
+    packaging: [{ en: '25 kg PE bag', zh: '25 公斤 PE 袋' }],
+    applications: [
+      { en: 'High-clarity packaging film and bags', zh: '高透明包装膜/袋' },
+      { en: 'High-speed colour printing', zh: '高速彩印' },
+      { en: 'Solvent-free lamination film and bags', zh: '无溶剂复合膜/袋' },
+      { en: 'Puncture-resistant low-temperature film and bags', zh: '耐穿刺耐低温膜/袋' },
+      { en: 'Puncture-resistant boiling film and bags', zh: '耐穿刺水煮膜/袋' },
+      { en: 'Turf yarn', zh: '草坪丝' },
+      { en: 'Functional masterbatch base', zh: '功能性母粒基料' },
+    ],
+    documents: ['TDS'],
+    specs: [
+      {
+        label: { en: 'Melt flow rate (190℃/2.16 kg)', zh: '熔体流动速率（190℃/2.16 kg）' },
+        value: { en: '3.5 g/10 min', zh: '3.5 g/10 min' },
+        methodStandard: { en: 'GB/T 3682.1', zh: 'GB/T 3682.1' },
+      },
+      {
+        label: { en: 'Density', zh: '密度' },
+        value: { en: '0.924 g/cm³', zh: '0.924 g/cm³' },
+        methodStandard: { en: 'GB/T 1033.2', zh: 'GB/T 1033.2' },
+      },
+      {
+        label: { en: 'Tensile yield strength', zh: '拉伸屈服强度' },
+        value: { en: '9 MPa', zh: '9 MPa' },
+        methodStandard: { en: 'GB/T 1040.2', zh: 'GB/T 1040.2' },
+      },
+      {
+        label: { en: 'Tensile strength at break', zh: '拉伸断裂强度' },
+        value: { en: '13 MPa', zh: '13 MPa' },
+        methodStandard: { en: 'GB/T 1040.2', zh: 'GB/T 1040.2' },
+      },
+      {
+        label: { en: 'Nominal tensile strain at break', zh: '拉伸断裂标称应变' },
+        value: { en: '480 %', zh: '480 %' },
+        methodStandard: { en: 'GB/T 1040.2', zh: 'GB/T 1040.2' },
+      },
+    ],
+    specTable: productSpecTables['pe-l-f2304'],
+    relatedProductSlugs: ['pe-l-f182p', 'egf-35b', 'egf-34'],
+    image: 'product-lldpe-bag',
+    heroImage: '/images/products/pe-l-f2304-hero.jpg',
+    featured: false,
+    published: true,
+    placeholder: false,
+    sortOrder: 4,
+    seoTitle: {
+      en: 'PE-L F2304 — Butene-1 LLDPE Specialty Resin | AOWATT',
+      zh: 'PE-L F2304 — 丁烯共聚 LLDPE 专用树脂 | AOWATT',
+    },
+    seoDescription: {
+      en: 'Butene-1 LLDPE specialty resin for high-clarity packaging film and bags, high-speed printing, solvent-free lamination, puncture-resistant low-temperature and boiling films, turf yarn and functional masterbatch bases.',
+      zh: '丁烯-1 共聚 LLDPE 专用树脂，适用于高透明包装膜/袋、高速彩印、无溶剂复合、耐穿刺低温/水煮膜、草坪丝及功能性母粒基料。',
     },
   },
 
